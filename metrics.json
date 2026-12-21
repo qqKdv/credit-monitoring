@@ -1,0 +1,11 @@
+{
+  "f1": 0.5971563981042654,
+  "f1_baseline": 0.5971563981042654,
+  "drifted_columns": 0,
+  "fairness": {
+    "demographic_parity_diff": -0.048708890989601517,
+    "disparate_impact": 0.9205486122382729,
+    "tpr_diff": 0.023376623376623384,
+    "fpr_diff": 0.017045454545454586
+  }
+}

@@ -1,0 +1,19 @@
+groups:
+  - name: credit-model
+    rules:
+      - alert: ModelF1Degraded
+        expr: credit_model_f1 < credit_model_f1_baseline - 0.1
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "F1 = {{ $value | printf \"%.3f\" }}: ниже baseline более чем на 0.1"
+      - alert: DataDriftDetected
+        expr: credit_model_drifted_columns > 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Дрифт в {{ $value }} колонках"
+      - alert: ModelExporterDown
+        expr: up{job="credit-model"} == 0
+        for: 1m
+        labels: {severity: critical}
