@@ -1,6 +1,6 @@
 # Мониторинг модели credit-g
 
-## Запуск (каждая долгая команда в своём терминале, из этой папки)
+## Запуск (каждая команда в своём терминале, из этой папки)
     pip install -r requirements.txt
     python pipeline.py --scenario drift     # clean | age | target | drift
     python exporter.py                      # http://localhost:8000/metrics
